@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CIELO h2o — Pure Water, Union NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --stone: #f5f0e8;
+    --sand: #e8dece;
+    --clay: #b5956a;
+    --moss: #4a5e4a;
+    --deep: #2c3a2c;
+    --water: #7aadbb;
+    --mist: #c8dde3;
+    --cream: #faf7f2;
+    --ink: #1e2a1e;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–cream);
+color: var(–ink);
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.4rem 4rem;
+background: rgba(250,247,242,0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–sand);
+transition: all 0.3s ease;
+}
+
+.nav-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.6rem;
+font-weight: 600;
+letter-spacing: 0.08em;
+color: var(–deep);
+text-decoration: none;
+}
+
+.nav-logo span {
+color: var(–water);
+font-style: italic;
+font-weight: 300;
+}
+
+.nav-links {
+display: flex;
+gap: 2.5rem;
+list-style: none;
+}
+
+.nav-links a {
+font-size: 0.78rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–deep);
+text-decoration: none;
+opacity: 0.7;
+transition: opacity 0.2s;
+}
+
+.nav-links a:hover { opacity: 1; }
+
+.nav-cta {
+font-size: 0.75rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+background: var(–moss);
+color: var(–cream) !important;
+padding: 0.6rem 1.4rem !important;
+border-radius: 2px;
+opacity: 1 !important;
+transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: var(–deep) !important; }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+padding: 8rem 4rem 4rem;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: ‘’;
+position: absolute;
+top: -20%;
+right: -10%;
+width: 70vw;
+height: 70vw;
+background: radial-gradient(ellipse, rgba(122,173,187,0.15) 0%, rgba(200,221,227,0.08) 50%, transparent 70%);
+border-radius: 50%;
+animation: breathe 8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+0%, 100% { transform: scale(1); opacity: 0.6; }
+50% { transform: scale(1.05); opacity: 1; }
+}
+
+.hero-text { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+font-size: 0.72rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–clay);
+margin-bottom: 1.5rem;
+opacity: 0;
+animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(3.5rem, 6vw, 5.5rem);
+font-weight: 300;
+line-height: 1.05;
+color: var(–deep);
+margin-bottom: 1.8rem;
+opacity: 0;
+animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-title em {
+font-style: italic;
+color: var(–water);
+}
+
+.hero-sub {
+font-size: 1rem;
+line-height: 1.8;
+color: var(–ink);
+opacity: 0;
+max-width: 420px;
+margin-bottom: 2.5rem;
+animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-actions {
+display: flex;
+gap: 1.2rem;
+align-items: center;
+opacity: 0;
+animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-primary {
+background: var(–moss);
+color: var(–cream);
+padding: 0.9rem 2.2rem;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.78rem;
+font-weight: 500;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+border: none;
+border-radius: 2px;
+cursor: pointer;
+text-decoration: none;
+transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover { background: var(–deep); transform: translateY(-1px); }
+
+.btn-ghost {
+color: var(–moss);
+font-size: 0.78rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+text-decoration: none;
+border-bottom: 1px solid var(–moss);
+padding-bottom: 2px;
+transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-ghost:hover { color: var(–clay); border-color: var(–clay); }
+
+.hero-visual {
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+opacity: 0;
+animation: fadeIn 1.2s 0.6s forwards;
+}
+
+.water-circle {
+width: 420px;
+height: 420px;
+border-radius: 50%;
+background: linear-gradient(135deg, rgba(122,173,187,0.25) 0%, rgba(200,221,227,0.4) 50%, rgba(122,173,187,0.15) 100%);
+border: 1px solid rgba(122,173,187,0.3);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+position: relative;
+overflow: hidden;
+}
+
+.water-circle::before {
+content: ‘’;
+position: absolute;
+bottom: -30%;
+left: -20%;
+width: 140%;
+height: 70%;
+background: rgba(122,173,187,0.15);
+border-radius: 50%;
+animation: wave 6s ease-in-out infinite;
+}
+
+@keyframes wave {
+0%, 100% { transform: translateY(0) rotate(-3deg); }
+50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.circle-content {
+position: relative;
+z-index: 2;
+text-align: center;
+}
+
+.circle-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 3.5rem;
+font-weight: 300;
+color: var(–deep);
+letter-spacing: 0.05em;
+}
+
+.circle-sub {
+font-size: 0.75rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–moss);
+margin-top: 0.3rem;
+}
+
+.circle-tagline {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1rem;
+font-style: italic;
+color: var(–clay);
+margin-top: 0.8rem;
+}
+
+/* ── STRIP ── */
+.strip {
+background: var(–deep);
+color: var(–cream);
+padding: 1.2rem 4rem;
+display: flex;
+justify-content: center;
+gap: 4rem;
+overflow: hidden;
+}
+
+.strip-item {
+font-size: 0.72rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+opacity: 0.75;
+white-space: nowrap;
+}
+
+.strip-item span { color: var(–water); margin-right: 0.5rem; }
+
+/* ── ABOUT ── */
+.about {
+padding: 8rem 4rem;
+display: grid;
+grid-template-columns: 1fr 1.2fr;
+gap: 6rem;
+align-items: center;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.section-label {
+font-size: 0.68rem;
+letter-spacing: 0.28em;
+text-transform: uppercase;
+color: var(–clay);
+margin-bottom: 1.2rem;
+}
+
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.2rem, 3.5vw, 3rem);
+font-weight: 300;
+line-height: 1.2;
+color: var(–deep);
+margin-bottom: 1.5rem;
+}
+
+.section-title em { font-style: italic; color: var(–water); }
+
+.section-body {
+font-size: 0.95rem;
+line-height: 1.9;
+color: #4a4a3a;
+margin-bottom: 1.2rem;
+}
+
+.about-stats {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2rem;
+margin-top: 3rem;
+}
+
+.stat {
+border-left: 2px solid var(–water);
+padding-left: 1.2rem;
+}
+
+.stat-number {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2.2rem;
+font-weight: 300;
+color: var(–deep);
+line-height: 1;
+}
+
+.stat-label {
+font-size: 0.72rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–clay);
+margin-top: 0.3rem;
+}
+
+.about-image-block {
+position: relative;
+}
+
+.about-card {
+background: var(–stone);
+border: 1px solid var(–sand);
+border-radius: 4px;
+padding: 3rem;
+position: relative;
+}
+
+.about-card::before {
+content: ‘”’;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 8rem;
+color: var(–water);
+opacity: 0.2;
+position: absolute;
+top: -1rem;
+left: 1.5rem;
+line-height: 1;
+}
+
+.quote-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-style: italic;
+font-weight: 300;
+line-height: 1.6;
+color: var(–deep);
+margin-bottom: 1.5rem;
+}
+
+.quote-attr {
+font-size: 0.72rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–clay);
+}
+
+/* ── PRODUCTS ── */
+.products {
+background: var(–deep);
+padding: 8rem 4rem;
+}
+
+.products-inner {
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.products-header {
+text-align: center;
+margin-bottom: 4rem;
+}
+
+.products-header .section-label { color: var(–mist); }
+
+.products-header .section-title { color: var(–cream); }
+
+.products-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 1.5rem;
+}
+
+.product-card {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(255,255,255,0.08);
+border-radius: 4px;
+padding: 2.5rem 2rem;
+transition: background 0.3s, transform 0.3s;
+cursor: default;
+}
+
+.product-card:hover {
+background: rgba(122,173,187,0.1);
+transform: translateY(-4px);
+}
+
+.product-icon {
+font-size: 2rem;
+margin-bottom: 1.2rem;
+}
+
+.product-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-weight: 400;
+color: var(–cream);
+margin-bottom: 0.8rem;
+}
+
+.product-desc {
+font-size: 0.85rem;
+line-height: 1.7;
+color: rgba(250,247,242,0.55);
+margin-bottom: 1.5rem;
+}
+
+.product-price {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.6rem;
+color: var(–water);
+}
+
+.product-price span {
+font-family: ‘Jost’, sans-serif;
+font-size: 0.72rem;
+letter-spacing: 0.1em;
+color: rgba(250,247,242,0.4);
+margin-left: 0.3rem;
+}
+
+/* ── HOW IT WORKS ── */
+.how {
+padding: 8rem 4rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.how-header { text-align: center; margin-bottom: 5rem; }
+
+.steps {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 0;
+position: relative;
+}
+
+.steps::before {
+content: ‘’;
+position: absolute;
+top: 2rem;
+left: 16%;
+right: 16%;
+height: 1px;
+background: linear-gradient(to right, var(–sand), var(–water), var(–sand));
+}
+
+.step { text-align: center; padding: 0 2rem; }
+
+.step-num {
+width: 4rem;
+height: 4rem;
+border-radius: 50%;
+background: var(–cream);
+border: 1px solid var(–water);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 1.5rem;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+color: var(–deep);
+position: relative;
+z-index: 1;
+}
+
+.step-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.3rem;
+color: var(–deep);
+margin-bottom: 0.8rem;
+}
+
+.step-body {
+font-size: 0.88rem;
+line-height: 1.75;
+color: #5a5a4a;
+}
+
+/* ── CONTACT ── */
+.contact {
+background: var(–stone);
+padding: 8rem 4rem;
+}
+
+.contact-inner {
+max-width: 1000px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 6rem;
+align-items: start;
+}
+
+.contact-info { }
+
+.contact-detail {
+display: flex;
+gap: 1rem;
+margin-bottom: 2rem;
+align-items: flex-start;
+}
+
+.contact-detail-icon {
+width: 2.5rem;
+height: 2.5rem;
+border-radius: 50%;
+background: var(–mist);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1rem;
+flex-shrink: 0;
+margin-top: 0.1rem;
+}
+
+.contact-detail-text { }
+
+.contact-detail-label {
+font-size: 0.68rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–clay);
+margin-bottom: 0.2rem;
+}
+
+.contact-detail-value {
+font-size: 0.95rem;
+color: var(–deep);
+line-height: 1.5;
+}
+
+.contact-form { }
+
+.form-group { margin-bottom: 1.5rem; }
+
+.form-label {
+display: block;
+font-size: 0.68rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–clay);
+margin-bottom: 0.5rem;
+}
+
+.form-input, .form-textarea {
+width: 100%;
+padding: 0.9rem 1.2rem;
+background: var(–cream);
+border: 1px solid var(–sand);
+border-radius: 2px;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.9rem;
+color: var(–ink);
+outline: none;
+transition: border-color 0.2s;
+}
+
+.form-input:focus, .form-textarea:focus { border-color: var(–water); }
+
+.form-textarea { height: 120px; resize: vertical; }
+
+/* ── FOOTER ── */
+footer {
+background: var(–ink);
+color: var(–cream);
+padding: 3rem 4rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.footer-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-weight: 600;
+letter-spacing: 0.08em;
+}
+
+.footer-logo span { color: var(–water); font-style: italic; font-weight: 300; }
+
+.footer-copy {
+font-size: 0.72rem;
+letter-spacing: 0.1em;
+opacity: 0.4;
+}
+
+.footer-links {
+display: flex;
+gap: 2rem;
+list-style: none;
+}
+
+.footer-links a {
+font-size: 0.72rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–cream);
+text-decoration: none;
+opacity: 0.4;
+transition: opacity 0.2s;
+}
+
+.footer-links a:hover { opacity: 1; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+nav { padding: 1.2rem 2rem; }
+.nav-links { display: none; }
+.hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+.water-circle { width: 280px; height: 280px; }
+.about, .contact-inner { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+.products { padding: 5rem 2rem; }
+.products-grid { grid-template-columns: 1fr 1fr; }
+.steps { grid-template-columns: 1fr; }
+.steps::before { display: none; }
+.how { padding: 5rem 2rem; }
+.strip { gap: 1.5rem; flex-wrap: wrap; padding: 1rem 2rem; }
+footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 2rem; }
+.footer-links { justify-content: center; }
+.contact { padding: 5rem 2rem; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="nav-logo">CIELO <span>h2o</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Water</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact" class="nav-cta">Find Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Pure Water · Union, New Jersey</p>
+    <h1 class="hero-title">Water the way<br/>nature <em>intended</em></h1>
+    <p class="hero-sub">CIELO h2o brings affordable, high-quality purified water to the Union, NJ community — straight from our store to your home.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Our Water</a>
+      <a href="#contact" class="btn-ghost">Visit the Store →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="water-circle">
+      <div class="circle-content">
+        <div class="circle-title">CIELO</div>
+        <div class="circle-sub">h2o · Pure Water</div>
+        <div class="circle-tagline">Clean. Natural. Affordable.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+
+<div class="strip">
+  <div class="strip-item"><span>✦</span> Reverse Osmosis</div>
+  <div class="strip-item"><span>✦</span> Alkaline Water</div>
+  <div class="strip-item"><span>✦</span> Distilled Water</div>
+  <div class="strip-item"><span>✦</span> Spring Water</div>
+  <div class="strip-item"><span>✦</span> Refill Stations</div>
+  <div class="strip-item"><span>✦</span> Union, NJ 07083</div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="reveal">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Water you can<br/><em>trust</em></h2>
+    <p class="section-body">CIELO h2o was founded on a simple belief — every family in Union, NJ deserves access to clean, safe, affordable drinking water without the environmental cost of single-use plastic bottles.</p>
+    <p class="section-body">Our store offers multiple purification options — reverse osmosis, alkaline, distilled, and spring water — all at a fraction of the cost of store-bought bottles. Bring your own container and refill it fresh, every time.</p>
+
+```
+<div class="about-stats">
+  <div class="stat">
+    <div class="stat-number">$8</div>
+    <div class="stat-label">per 5-gallon refill</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">4+</div>
+    <div class="stat-label">water types available</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">0</div>
+    <div class="stat-label">single-use plastic needed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">community focused</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="reveal">
+    <div class="about-card">
+      <p class="quote-text">To become the community's go-to source for safe, clean, and healthy water solutions in Union, NJ and beyond.</p>
+      <p class="quote-attr">— Our Vision</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+  <div class="products-inner">
+    <div class="products-header reveal">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our <em>Water</em></h2>
+    </div>
+
+```
+<div class="products-grid">
+  <div class="product-card reveal">
+    <div class="product-icon">💧</div>
+    <div class="product-name">Reverse Osmosis</div>
+    <p class="product-desc">Multi-stage filtration removes contaminants, heavy metals, and impurities. The purest drinking water available.</p>
+    <div class="product-price">$8 <span>/ 5 gal</span></div>
+  </div>
+  <div class="product-card reveal">
+    <div class="product-icon">⚗️</div>
+    <div class="product-name">Alkaline Water</div>
+    <p class="product-desc">pH-balanced and mineral-enriched. Loved by health-conscious customers for hydration and wellness benefits.</p>
+    <div class="product-price">$8 <span>/ 5 gal</span></div>
+  </div>
+  <div class="product-card reveal">
+    <div class="product-icon">🌿</div>
+    <div class="product-name">Distilled Water</div>
+    <p class="product-desc">Pure water with all minerals removed. Preferred for medical use, steam appliances, and specialty needs.</p>
+    <div class="product-price">$8 <span>/ 5 gal</span></div>
+  </div>
+  <div class="product-card reveal">
+    <div class="product-icon">🏔️</div>
+    <div class="product-name">Spring Water</div>
+    <p class="product-desc">Naturally sourced spring water with its original mineral profile intact. Clean, crisp, and refreshing.</p>
+    <div class="product-price">$8 <span>/ 5 gal</span></div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="how" id="how">
+  <div class="how-header reveal">
+    <p class="section-label">Simple Process</p>
+    <h2 class="section-title">How It <em>Works</em></h2>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-title">Bring Your Container</div>
+      <p class="step-body">Bring any clean 1, 3, or 5-gallon container to our store. No container? We sell reusable jugs right in the shop.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-title">Choose Your Water</div>
+      <p class="step-body">Select from reverse osmosis, alkaline, distilled, or spring water. Our team is here to help you choose the right option.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-title">Fill Up & Go</div>
+      <p class="step-body">Fast, friendly service. Fill your container, pay a fraction of what bottled water costs, and head home with fresh pure water.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-label">Come See Us</p>
+      <h2 class="section-title">Visit <em>CIELO h2o</em></h2>
+      <p class="section-body" style="margin-bottom:2.5rem;">We are located in Union, NJ and open to serve the community. Stop in, fill up, and taste the difference.</p>
+
+```
+  <div class="contact-detail">
+    <div class="contact-detail-icon">📍</div>
+    <div class="contact-detail-text">
+      <div class="contact-detail-label">Location</div>
+      <div class="contact-detail-value">Union, NJ 07083<br/>Exact address coming soon</div>
+    </div>
+  </div>
+
+  <div class="contact-detail">
+    <div class="contact-detail-icon">🕐</div>
+    <div class="contact-detail-text">
+      <div class="contact-detail-label">Hours</div>
+      <div class="contact-detail-value">Monday – Saturday: 8am – 7pm<br/>Sunday: 10am – 5pm</div>
+    </div>
+  </div>
+
+  <div class="contact-detail">
+    <div class="contact-detail-icon">📱</div>
+    <div class="contact-detail-text">
+      <div class="contact-detail-label">Contact</div>
+      <div class="contact-detail-value">Coming Soon</div>
+    </div>
+  </div>
+</div>
+
+<div class="reveal contact-form">
+  <p class="section-label">Send a Message</p>
+  <div class="form-group">
+    <label class="form-label">Your Name</label>
+    <input type="text" class="form-input" placeholder="First & Last Name"/>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Email Address</label>
+    <input type="email" class="form-input" placeholder="you@example.com"/>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Message</label>
+    <textarea class="form-textarea" placeholder="Questions about our water, delivery, or bulk orders? Ask us anything."></textarea>
+  </div>
+  <button class="btn-primary" style="width:100%;">Send Message</button>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-logo">CIELO <span>h2o</span></div>
+  <p class="footer-copy">© 2025 CIELO h2o · Union, NJ · All Rights Reserved</p>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Water</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 40 ? '0 2px 20px rgba(0,0,0,0.06)' : 'none';
+  });
+</script>
+
+</body>
+</html>
